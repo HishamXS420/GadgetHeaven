@@ -1,5 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { toast } from "react-toastify";
+import { googleMapApiKey } from "../../map-api-key.js";
+import { APIProvider, Map } from "@vis.gl/react-google-maps";
 
 const Login = () => {
   const nameRef = useRef(null);
@@ -69,6 +71,15 @@ const Login = () => {
         />
         <br />
       </form>
+      <APIProvider key={googleMapApiKey}>
+      <Map  
+      style={{width: '100vw', height: '100vh'}}
+      defaultCenter={{lat: 22.54992, lng: 0}}
+      defaultZoom={3}
+      gestureHandling={'greedy'}
+      disableDefaultUI={true}
+    />
+    </APIProvider>
     </div>
   );
 };

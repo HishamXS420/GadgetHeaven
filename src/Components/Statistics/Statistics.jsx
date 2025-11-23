@@ -36,7 +36,7 @@ const Statistics = () => {
         </h2>
       </div>
       <div className=" mt-50 ">
-        <BarChart width={1600} height={300} data={data}>
+        <BarChart width={1500} height={300} data={data}>
           <XAxis
             dataKey="name"
             stroke="#8884d8"

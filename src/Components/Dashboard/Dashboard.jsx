@@ -57,6 +57,14 @@ const Dashboard = () => {
       // draggable: false,
     });
   };
+  const notifyAddedToCart = () => {
+    toast.success("Item added to cart!", {
+      autoClose: 2000,
+      pauseOnHover: false,
+      closeOnClick: true,
+      // draggable: false,
+    });
+  };
 
   const notifyError = () => {
     toast.error("Please add an item first! ", {
@@ -88,6 +96,7 @@ const Dashboard = () => {
   const handleAddToCart = (gadget) => {
     addToCart(gadget);
     console.log(gadget);
+    notifyAddedToCart();
   };
 
   const handleRemoveProduct = (gadgetIDD) => {

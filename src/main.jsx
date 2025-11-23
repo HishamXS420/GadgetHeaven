@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { ToastContainer } from "react-toastify";
@@ -12,8 +12,9 @@ import GadgetDetails from "./Components/GadgetDetails/GadgetDetails";
 import Statistics from "./Components/Statistics/Statistics";
 import Home from "./Components/Home/Home";
 import ErrorPage from "./Components/ErrorPage/ErrorPage";
-import { CartProvider } from './Components/CartContext/CartContext';
+import { CartProvider } from "./Components/CartContext/CartContext";
 import Login from "./Components/Login/Login";
+import { APIProvider } from "@vis.gl/react-google-maps";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
     element: <Root></Root>,
     errorElement: <ErrorPage></ErrorPage>,
     children: [
+      {
+        index: true,
+        element: <Home></Home>,
+      },
       {
         path: "/home",
         element: <Home></Home>,
@@ -53,13 +58,11 @@ const router = createBrowserRouter([
 
 // The useEffect hook is used to perform side effects in function components. In this case, you need to use useEffect to update the document title whenever the route changes. Without useEffect, the title would not update correctly because the component would not re-render when the route changes.
 
-
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-
     <CartProvider>
       <RouterProvider router={router} />
+      {/* API key publicly client side এ রাখা হয়না, Secure ভাবে পরের milestone এ পাওয়া যাবে  */}
     </CartProvider>
     <ToastContainer />
   </StrictMode>
